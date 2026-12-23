@@ -15,3 +15,7 @@ def get_db() -> Session:
         return db
     finally:
         db.close()
+        
+# alembic migration:
+# alembic revision --autogenerate -m "create initial tables"
+# alembic upgrade head
