@@ -19,3 +19,6 @@ def get_db() -> Session:
 # alembic migration:
 # alembic revision --autogenerate -m "create initial tables"
 # alembic upgrade head
+
+# open db terminal with psql:
+# psql -h localhost -U username -d database
