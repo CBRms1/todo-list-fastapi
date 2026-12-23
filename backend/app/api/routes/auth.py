@@ -4,6 +4,8 @@ from app.schemas.user import UserCreate, UserResponse
 from app.api.dependencies import DBSession
 from app.models.user import User
 from app.core.security import hash_password
+from app.schemas.auth import Login, Token
+from app.core.security import verify_password, create_access_token
 
 auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
 
@@ -30,3 +32,17 @@ async def register(db: DBSession, data: UserCreate):
     db.refresh(new_user)
     
     return new_user
+
+@auth_router.post("/login", status_code=200, response_model=Token)
+async def login(db: DBSession, data: Login):
+    user = db.query(User).filter(User.email==data.email).first()
+    
+    if not user:
+        raise HTTPException(status_code=401, detail="invalid credentials")
+    elif not verify_password(data.password.get_secret_value(), user.hashed_password):
+        raise HTTPException(status_code=401, detail="invalid credentials")
+    
+    return {
+        "access_token": create_access_token(user.id),
+        "token_type": "Bearer"
+    }
