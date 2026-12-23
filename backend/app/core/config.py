@@ -1,6 +1,6 @@
 from functools import lru_cache
 from typing import Annotated
-from pydantic import StringConstraints
+from pydantic import StringConstraints, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 NonEmptyStr = Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     )
     
     database_url: NonEmptyStr
+    secret_key: SecretStr
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
     
 @lru_cache
 def get_settings() -> Settings:
