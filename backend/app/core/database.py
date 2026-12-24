@@ -20,5 +20,5 @@ def get_db() -> Session:
 # alembic revision --autogenerate -m "create initial tables"
 # alembic upgrade head
 
-# open db terminal with psql:
+# open db localhost:
 # psql -h localhost -U username -d database
